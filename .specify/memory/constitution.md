@@ -1,15 +1,10 @@
 <!--
 Sync Impact Report:
-- Version change: unratified template -> 1.0.0 (initial ratification)
+- Version change: 1.0.0 -> 1.1.0 (MINOR: suporte a catálogos externos em `external/` via submódulos Git e exportação seletiva independente)
 - Modified principles:
-  - [PRINCIPLE_1_NAME] -> I. Fonte Única da Verdade (Single Source of Truth — SSOT)
-  - [PRINCIPLE_2_NAME] -> II. Separação por Responsabilidades (Separation of Concerns)
-  - [PRINCIPLE_3_NAME] -> III. Divulgação Progressiva (Progressive Disclosure)
-  - [PRINCIPLE_4_NAME] -> IV. Padrão Adapter Agnóstico de Ferramenta (Tool-Agnostic Adapter Pattern)
-  - [PRINCIPLE_5_NAME] -> V. Modo Dual de Distribuição e Rastreabilidade (Dual Mode: Symlink vs. Copy)
-- Added sections:
-  - Arquitetura e Estrutura Canônica
-  - Fluxo de Desenvolvimento e Portões de Qualidade
+  - I. Fonte Única da Verdade (SSOT): inclui `external/<submodulo>/` como fonte externa somente-leitura
+  - II. Separação por Responsabilidades: proíbe importação em massa de submódulos externos sem filtragem por projeto
+- Added sections: None (expandida seção Arquitetura e Estrutura Canônica com camada `external/`)
 - Removed sections: None
 - Follow-up TODOs: None
 -->
@@ -20,13 +15,13 @@ Sync Impact Report:
 
 ### I. Fonte Única da Verdade (Single Source of Truth — SSOT)
 
-Todo agente, skill (`SKILL.md` e servidores MCP) e script reutilizável DEVE residir em uma estrutura canônica única dentro do repositório `my-agents-and-skills-ia`. Projetos consumidores NÃO DEVEM editar manualmente artefatos exportados ou vinculados (`AGENTS.md`, `.agents/`, `.opencode/`) sem propagar a alteração a partir da fonte canônica ou pelo fluxo oficial de sincronização.
+Todo agente, skill (`SKILL.md` e servidores MCP) e script reutilizável próprio DEVE residir em uma estrutura canônica única dentro do repositório `my-agents-and-skills-ia`. Submódulos de terceiros adicionados em `external/<submodulo>/` DEVEM ser tratados como **fontes externas somente-leitura**, versionadas via Git submodule e nunca editadas diretamente. Projetos consumidores NÃO DEVEM editar manualmente artefatos exportados ou vinculados (`AGENTS.md`, `.agents/`, `.opencode/`) sem propagar a alteração a partir da fonte canônica ou pelo fluxo oficial de sincronização.
 
-*Racional:* Eliminar duplicação e divergência de prompts, regras e configurações MCP espalhados por múltiplos repositórios e ferramentas de IA.
+*Racional:* Eliminar duplicação e divergência de prompts, regras e configurações MCP, mantendo atualizações de submódulos externos limpas via `git submodule update`.
 
 ### II. Separação por Responsabilidades (Separation of Concerns)
 
-Agentes DEVEM ser organizados por domínio ou papel específico (`core`, `frontend`, `backend`, `data`, `qa`, entre outros), sendo proibido consolidar múltiplos domínios em "super-agentes" monolíticos que inflam a janela de contexto. Cada projeto consumidor DEVE importar apenas os papéis, skills e perfis estritamente necessários para sua stack. Todo agente em `agents/<dominio>/<nome>.md` DEVE declarar metadados padronizados em frontmatter YAML (`name`, `role`, `description`, `targets`, `skills`, `always_on`) para descoberta e filtragem determinísticas.
+Agentes DEVEM ser organizados por domínio ou papel específico (`core`, `frontend`, `backend`, `data`, `qa`, entre outros), sendo proibido consolidar múltiplos domínios em "super-agentes" monolíticos que inflam a janela de contexto. Cada projeto consumidor DEVE importar apenas os papéis, skills e perfis estritamente necessários para sua stack — inclusive ao consumir submódulos de `external/`, sendo PROIBIDO exportar catálogos externos inteiros por padrão sem seleção explícita. Todo agente autoral em `agents/<dominio>/<nome>.md` DEVE declarar metadados padronizados em frontmatter YAML (`name`, `role`, `description`, `targets`, `skills`, `always_on`) para descoberta e filtragem determinísticas.
 
 ### III. Divulgação Progressiva (Progressive Disclosure)
 
@@ -44,8 +39,10 @@ O motor de exportação DEVE suportar explicitamente dois modos de distribuiçã
 
 O repositório DEVE convergir para a seguinte separação estrutural entre fonte canônica, motor de exportação e receitas de composição:
 
-- **Fonte Canônica:** `agents/<dominio>/` (incluindo `core/` para regras universais), `skills/instructions/<skill>/SKILL.md` (skills declarativas), `skills/mcp/` e `external-skills/` (servidores MCP executáveis), `scripts/` (CLI e utilitários) e `profiles/` (bundles declarativos por stack).
-- **Motor de Exportação (`Resolver` + `Adapters`):** Uma CLI unificada (`export.py` / `ai-core`) DEVE resolver dependências por `--agents`, `--role` ou `--profile` e delegar a gravação aos adapters `agy` e `opencode` nos escopos local (`--scope project`) e global (`--scope global`).
+- **Fonte Canônica e Catálogos Externos:**
+  - **Autoral:** `agents/<dominio>/` (incluindo `core/` para regras universais), `skills/instructions/<skill>/SKILL.md` (skills declarativas), `skills/mcp/` e `external-skills/` (servidores MCP executáveis), `scripts/` (CLI e utilitários) e `profiles/` (bundles declarativos por stack).
+  - **Externo (`external/<submodulo>/`):** Submódulos Git de terceiros (ex.: `antfu-skills`, `community-subagents`, `vercel-skills`) descobertos pelo Resolver por convenção (`skills/*/SKILL.md` e `agents/*.md`) sob namespace `external:<submodulo>/<nome>`, permitindo exportação seletiva e independente dos agentes autorais.
+- **Motor de Exportação (`Resolver` + `Adapters`):** Uma CLI unificada (`export.py` / `ai-core`) DEVE resolver dependências de forma independente por `--agents`, `--skills`, `--role` ou `--profile` (combinando ou isolando fontes autorais e `external/`) e delegar a gravação aos adapters `agy` e `opencode` nos escopos local (`--scope project`) e global (`--scope global`).
 - **Mapeamento de Alvos:**
   - **Adapter `agy`:** Projeto (`AGENTS.md`, `.agents/rules/`, `.agents/skills/`, `mcp_config.json`, `.agents/scripts/`); Global (`~/.gemini/config/`, `~/.gemini/antigravity/agents/`, `~/.gemini/config/skills/`, `~/.gemini/antigravity/mcp_config.json`).
   - **Adapter `opencode`:** Projeto (`AGENTS.md`, `.opencode/agents/`, `.opencode/skills/`, `opencode.json` / `.opencode/mcp.json`); Global (`~/.config/opencode/AGENTS.md`, `~/.config/opencode/agents/`, `~/.config/opencode/skills/`, `~/.config/opencode/mcp.json`).
@@ -63,4 +60,4 @@ Esta constituição prevalece sobre convenções informais ou configurações lo
 - **Política de Versionamento (`MAJOR.MINOR.PATCH`):** `MAJOR` para remoção ou redefinição incompatível de princípios; `MINOR` para adição de princípio, seção ou expansão material de governança; `PATCH` para clarificações, correções de redação e refinamentos não semânticos.
 - **Revisão de Conformidade:** Revisões de código e especificações DEVEM verificar aderência à Fonte Única da Verdade, separação por responsabilidades, metadados em frontmatter e isolamento de lógica específica de ferramenta na camada de Adapters.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-19 | **Last Amended**: 2026-11-19
+**Version**: 1.1.0 | **Ratified**: 2026-11-19 | **Last Amended**: 2026-11-19
