@@ -1,0 +1,27 @@
+{
+  "name": "my-agents-and-skills-ia",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Monorepo Local de Inteligência — Agentes e Skills MCP para todas as IAs",
+  "bin": {
+    "my-agents": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "agents/",
+    "skills/",
+    "external/",
+    "catalog.json"
+  ],
+  "scripts": {
+    "publish": "python3 scripts/publish.py && echo '' && echo '💡 Dica: rode \"pnpm setup <agent>\" dentro de qualquer projeto para vincular o agente local.'",
+    "test": "python3 scripts/publish.py --dry-run",
+    "setup": "bash setup-project.sh",
+    "audit:tags": "node bin/cli.mjs --audit-tags",
+    "list:tags": "node bin/cli.mjs --list"
+  },
+  "keywords": ["mcp", "ai", "agents", "skills", "opencode", "claude"],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.2"
+}
