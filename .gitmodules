@@ -1,0 +1,9 @@
+[submodule "external/vercel-skills"]
+	path = external/vercel-skills
+	url = https://github.com/vercel-labs/agent-skills.git
+[submodule "external/antfu-skills"]
+	path = external/antfu-skills
+	url = https://github.com/antfu/skills.git
+[submodule "external/community-subagents"]
+	path = external/community-subagents
+	url = https://github.com/0xfurai/claude-code-subagents.git
