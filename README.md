@@ -1,131 +1,131 @@
 # 🧠 AI Core — `my-agents-and-skills-ia`
 
-Repositório central (**Single Source of Truth**) para gerenciar, versionar e distribuir **agentes**, **skills** (MCP servers e `SKILL.md`) e **scripts** de automação relacionados a Inteligência Artificial, permitindo reutilizá-los de forma simples e modular em qualquer projeto.
+Central repository (**Single Source of Truth**) to manage, version, and distribute AI-related **agents**, **skills** (MCP servers and `SKILL.md`), and automation **scripts**, making it simple and modular to reuse them across any project.
 
 ---
 
-## 🎯 Propósito do Projeto
+## 🎯 Project Purpose
 
-Trabalhar com múltiplos projetos e múltiplas ferramentas de IA (como **Antigravity / `agy`** e **OpenCode**) gera um problema comum: **duplicação e inconsistência** de prompts, regras de código, skills e servidores MCP espalhados por dezenas de repositórios.
+Working across multiple projects and multiple AI tools (such as **Antigravity / `agy`** and **OpenCode**) creates a common problem: **duplication and inconsistency** of prompts, coding rules, skills, and MCP servers scattered across dozens of repositories.
 
-Este projeto resolve isso centralizando tudo em um único lugar com três objetivos principais:
+This project solves that by centralizing everything in one place with three main goals:
 
-1. **Fonte Única da Verdade (SSOT):** Editar um agente, regra ou skill uma única vez e propagar para qualquer projeto ou ferramenta.
-2. **Separação por Responsabilidades:** Evitar um "super-agente" genérico que infla a janela de contexto. Cada agente e skill tem um escopo claro (Frontend, Backend, Arquitetura, Dados, QA, etc.), permitindo levar para cada projeto **apenas o que faz sentido**.
-3. **Exportação Multi-Ferramenta (`agy` e `opencode`):** Adaptar e exportar facilmente os mesmos artefatos para o formato e estrutura esperados pelo **Antigravity (`agy`)** e pelo **OpenCode** (além de compatibilidade legada com Claude Code e Cursor).
+1. **Single Source of Truth (SSOT):** Edit an agent, rule, or skill once and propagate it to any project or tool.
+2. **Separation of Concerns:** Avoid a generic "super-agent" that bloats the context window. Each agent and skill has a clear scope (Frontend, Backend, Architecture, Data, QA, etc.), allowing you to bring into each project **only what makes sense**.
+3. **Multi-Tool Export (`agy` and `opencode`):** Easily adapt and export the same artifacts into the format and structure expected by **Antigravity (`agy`)** and **OpenCode** (plus legacy compatibility with Claude Code and Cursor).
 
 ---
 
-## 📂 Estrutura do Repositório
+## 📂 Repository Structure
 
-### Estrutura Atual
+### Current Structure
 
 ```text
 my-agents-and-skills-ia/
-├── agents/                     # Definições de agentes por responsabilidade (*.md)
-│   ├── backend-python.md       # Especialista em FastAPI, SQLAlchemy, Pydantic, DDD
-│   └── senior-frontend.md      # Especialista em React, TypeScript, Next.js, a11y
-├── skills/                     # Skills locais executáveis (ex.: servidores MCP em Python)
+├── agents/                     # Agent definitions by responsibility (*.md)
+│   ├── backend-python.md       # Specialist in FastAPI, SQLAlchemy, Pydantic, DDD
+│   └── senior-frontend.md      # Specialist in React, TypeScript, Next.js, a11y
+├── skills/                     # Local executable skills (e.g., Python MCP servers)
 │   └── db-inspector.py
-├── external/                   # Submódulos Git de terceiros (somente leitura)
-│   ├── antfu-skills/           # Skills/instruções da comunidade (Vite, Vue, Vitest, etc.)
-│   ├── community-subagents/    # Subagentes prontos por especialidade
-│   └── vercel-skills/          # Skills oficiais Vercel / React / Next.js
-├── external-skills/            # Skills/servidores MCP externos (Node/Python/Rust)
-├── .agents/                    # Customizações nativas no padrão Antigravity (agy)
-│   └── skills/speckit-*/       # Skills do fluxo SpecKit
-├── .opencode/                  # Artefatos locais no padrão OpenCode
+├── external/                   # Third-party Git submodules (read-only)
+│   ├── antfu-skills/           # Community skills/instructions (Vite, Vue, Vitest, etc.)
+│   ├── community-subagents/    # Ready-to-use subagents by specialty
+│   └── vercel-skills/          # Official Vercel / React / Next.js skills
+├── external-skills/            # External skills/MCP servers (Node/Python/Rust)
+├── .agents/                    # Native customizations in Antigravity (agy) format
+│   └── skills/speckit-*/       # SpecKit workflow skills
+├── .opencode/                  # Local artifacts in OpenCode format
 │   └── plans/
 ├── scripts/
-│   └── publish.py              # Publicador global (MCP servers + agentes)
-├── setup-project.sh            # Script para vincular um agente a um projeto via symlinks
-└── package.json                # Atalhos via pnpm (publish, test, setup)
+│   └── publish.py              # Global publisher (MCP servers + agents)
+├── setup-project.sh            # Script to link an agent to a project via symlinks
+└── package.json                # Shortcuts via pnpm (publish, test, setup)
 ```
 
 ---
 
-## 🚀 Como Usar Hoje
+## 🚀 How to Use Today
 
-### 1. Vincular um agente a um projeto específico
+### 1. Link an agent to a specific project
 
-No diretório raiz do projeto de destino, execute o `setup-project.sh` informando o nome do agente (sem `.md`):
+In the root directory of the target project, run `setup-project.sh` passing the agent name (without `.md`):
 
 ```bash
-# Exemplo: configurando um projeto com o agente de frontend
-/caminho/para/my-agents-and-skills-ia/setup-project.sh senior-frontend
+# Example: configuring a project with the frontend agent
+/path/to/my-agents-and-skills-ia/setup-project.sh senior-frontend
 ```
 
-O que ele faz atualmente:
-- Cria links simbólicos (`ln -sf`) apontando para `agents/<agent-name>.md`:
-  - `AGENTS.md` (lido por **OpenCode** e **Antigravity / `agy`**)
+What it currently does:
+- Creates symbolic links (`ln -sf`) pointing to `agents/<agent-name>.md`:
+  - `AGENTS.md` (read by **OpenCode** and **Antigravity / `agy`**)
   - `.github/copilot-instructions.md`
   - `.claude-instructions.md`
 
-### 2. Publicar globalmente na máquina
+### 2. Publish globally on the machine
 
-Para registrar servidores MCP (`skills/` e `external-skills/`) e agentes globalmente:
+To register MCP servers (`skills/` and `external-skills/`) and agents globally:
 
 ```bash
 # Via pnpm
 pnpm publish
 
-# Ou diretamente via Python
+# Or directly via Python
 python3 scripts/publish.py
 
-# Preview (dry-run) dos servidores MCP detectados
+# Preview (dry-run) of detected MCP servers
 pnpm test
-# ou
+# or
 python3 scripts/publish.py --dry-run --verbose
 ```
 
-Destinos atuais do `scripts/publish.py`:
-- **OpenCode:** `~/.config/opencode/mcp.json` e `~/.config/opencode/agents/`
-- **Antigravity (`agy`):** `~/.gemini/antigravity/mcp_config.json` e `~/.gemini/antigravity/agents/`
-- **Claude Code:** `~/.config/claude.json` e `~/.claude-instructions.md`
-- **Cursor:** `~/.cursor/mcp.json` e `~/.cursor/rules/`
+Current targets of `scripts/publish.py`:
+- **OpenCode:** `~/.config/opencode/mcp.json` and `~/.config/opencode/agents/`
+- **Antigravity (`agy`):** `~/.gemini/antigravity/mcp_config.json` and `~/.gemini/antigravity/agents/`
+- **Claude Code:** `~/.config/claude.json` and `~/.claude-instructions.md`
+- **Cursor:** `~/.cursor/mcp.json` and `~/.cursor/rules/`
 
 ---
 
-## 🏗️ Plano Arquitetural
+## 🏗️ Architectural Plan
 
-Para evoluir o repositório de um conjunto inicial de scripts para uma plataforma modular de distribuição de agentes, skills e scripts — com foco em **separação por responsabilidades**, **cópia/vínculo fácil por projeto** e **exportação nativa para `agy` e `opencode`** — propõe-se a arquitetura abaixo.
+To evolve the repository from an initial set of scripts into a modular distribution platform for agents, skills, and scripts — focused on **separation of concerns**, **easy per-project copy/linking**, and **native export to `agy` and `opencode`** — the architecture below is proposed.
 
-### 1. Princípios Arquiteturais
+### 1. Architectural Principles
 
-| Princípio | Descrição |
+| Principle | Description |
 | :--- | :--- |
-| **Single Source of Truth (SSOT)** | Todo agente, skill e script vive em uma estrutura canônica única. Nenhum arquivo de destino (`AGENTS.md`, `.agents/`, `.opencode/`) deve ser editado manualmente nos projetos consumidores sem passar pelo fluxo de sincronização. |
-| **Separação por Responsabilidades** | Agentes são organizados por domínio/papel (`frontend`, `backend`, `architecture`, `qa`, `devops`, `data`). Um projeto importa apenas os papéis necessários, mantendo o contexto da IA enxuto e preciso. |
-| **Progressive Disclosure** | Para skills (`SKILL.md`), apenas nome e descrição ficam no contexto inicial; instruções completas são carregadas sob demanda pela ferramenta (nativo no `agy` e suportado via estrutura modular no `opencode`). |
-| **Adapter Pattern por Ferramenta** | A lógica de negócio (catálogo de agentes/skills) é agnóstica de ferramenta. Cada alvo (`agy`, `opencode`) possui um **Adapter** responsável por traduzir e gravar os arquivos no layout e formato exigidos. |
-| **Dual Mode (Symlink vs. Copy)** | **Symlink** para projetos pessoais (atualização instantânea) e **Cópia limpa** para projetos em equipe/CI que exigem arquivos commitados no Git. |
+| **Single Source of Truth (SSOT)** | Every agent, skill, and script lives in a single canonical structure. No target file (`AGENTS.md`, `.agents/`, `.opencode/`) should be manually edited in consumer projects without going through the sync workflow. |
+| **Separation of Concerns** | Agents are organized by domain/role (`frontend`, `backend`, `architecture`, `qa`, `devops`, `data`). A project imports only the roles it needs, keeping the AI context lean and accurate. |
+| **Progressive Disclosure** | For skills (`SKILL.md`), only the name and description stay in the initial context; full instructions are loaded on demand by the tool (native in `agy` and supported via modular structure in `opencode`). |
+| **Per-Tool Adapter Pattern** | Business logic (agent/skill catalog) is tool-agnostic. Each target (`agy`, `opencode`) has an **Adapter** responsible for translating and writing files in the required layout and format. |
+| **Dual Mode (Symlink vs. Copy)** | **Symlink** for personal projects (instant updates) and **Clean Copy** for team/CI projects that require files committed to Git. |
 
 ---
 
-### 2. Arquitetura Alvo & Fluxo de Exportação
+### 2. Target Architecture & Export Flow
 
 ```mermaid
 flowchart LR
-    subgraph SRC["📦 Fonte Canônica (my-agents-and-skills-ia)"]
-        A["agents/<br/>(autorais por papel)"]
+    subgraph SRC["📦 Canonical Source (my-agents-and-skills-ia)"]
+        A["agents/<br/>(authored by role)"]
         S["skills/<br/>(SKILL.md + MCPs)"]
-        EXT["external/<br/>(submódulos Git)"]
-        SC["scripts/<br/>(automações)"]
-        P["profiles/<br/>(bundles por stack)"]
+        EXT["external/<br/>(Git submodules)"]
+        SC["scripts/<br/>(automations)"]
+        P["profiles/<br/>(stack bundles)"]
     end
 
-    subgraph CORE["⚙️ Motor de Exportação (CLI)"]
-        RES["Resolver<br/>(seleciona agentes, skills,<br/>scripts e dependências)"]
+    subgraph CORE["⚙️ Export Engine (CLI)"]
+        RES["Resolver<br/>(selects agents, skills,<br/>scripts & dependencies)"]
         ADP_AGY["Adapter: agy"]
         ADP_OC["Adapter: opencode"]
     end
 
-    subgraph TGT_PROJ["📁 Projeto Destino (Local)"]
+    subgraph TGT_PROJ["📁 Target Project (Local)"]
         AGY_L[".agents/skills/<br/>.agents/rules/<br/>AGENTS.md / GEMINI.md"]
         OC_L[".opencode/agents/<br/>.opencode/skills/<br/>AGENTS.md"]
     end
 
-    subgraph TGT_GLOB["🌐 Máquina (Global)"]
+    subgraph TGT_GLOB["🌐 Machine (Global)"]
         AGY_G["~/.gemini/config/<br/>~/.gemini/antigravity/"]
         OC_G["~/.config/opencode/"]
     end
@@ -134,132 +134,132 @@ flowchart LR
     RES --> ADP_AGY
     RES --> ADP_OC
 
-    ADP_AGY -->|"copy ou symlink"| AGY_L
+    ADP_AGY -->|"copy or symlink"| AGY_L
     ADP_AGY -->|"publish global"| AGY_G
 
-    ADP_OC -->|"copy ou symlink"| OC_L
+    ADP_OC -->|"copy or symlink"| OC_L
     ADP_OC -->|"publish global"| OC_G
 ```
 
 ---
 
-### 3. Organização por Responsabilidades (Estrutura Proposta)
+### 3. Organization by Responsibility (Proposed Structure)
 
-Em vez de manter todos os arquivos planos, os artefatos são agrupados por **domínio de responsabilidade** e acompanhados de metadados leves (YAML frontmatter):
+Instead of keeping all files flat, artifacts are grouped by **responsibility domain** and accompanied by lightweight metadata (YAML frontmatter):
 
 ```text
 my-agents-and-skills-ia/
 ├── agents/
-│   ├── core/                   # Regras universais (git, segurança, estilo base)
+│   ├── core/                   # Universal rules (git, security, base style)
 │   ├── frontend/               # senior-frontend.md, a11y-reviewer.md
 │   ├── backend/                # backend-python.md, api-architect.md
 │   ├── data/                   # sql-specialist.md
 │   └── qa/                     # test-engineer.md, code-reviewer.md
 ├── skills/
-│   ├── instructions/           # Skills declarativas no padrão SKILL.md
+│   ├── instructions/           # Declarative skills in SKILL.md format
 │   │   ├── speckit-*/
 │   │   └── code-review/SKILL.md
-│   └── mcp/                    # Servidores MCP executáveis (Python/Node)
+│   └── mcp/                    # Executable MCP servers (Python/Node)
 │       └── db-inspector.py
-├── external/                   # Submódulos Git de agentes/skills prontas (somente leitura)
+├── external/                   # Git submodules of ready-made agents/skills (read-only)
 │   ├── antfu-skills/
 │   ├── community-subagents/
 │   └── vercel-skills/
 ├── scripts/
-│   ├── export.py               # Nova CLI unificada de exportação por projeto
-│   ├── publish.py              # Publicação global na máquina
-│   └── tools/                  # Scripts utilitários reutilizáveis entre projetos
-├── profiles/                   # Receitas prontas (bundles) por tipo de projeto
+│   ├── export.py               # New unified per-project export CLI
+│   ├── publish.py              # Global machine publishing
+│   └── tools/                  # Reusable utility scripts across projects
+├── profiles/                   # Ready-made recipes (bundles) by project type
 │   ├── fullstack-nextjs-python.yaml
 │   ├── python-api.yaml
 │   └── frontend-react.yaml
 └── README.md
 ```
 
-#### Padrão de Metadados (Frontmatter)
+#### Metadata Standard (Frontmatter)
 
-Cada agente em `agents/<dominio>/<nome>.md` pode declarar metadados no topo para facilitar descoberta, filtragem e mapeamento pelos adapters:
+Each agent in `agents/<domain>/<name>.md` can declare metadata at the top to facilitate discovery, filtering, and mapping by the adapters:
 
 ```yaml
 ---
 name: senior-frontend
 role: frontend
-description: Especialista em React, TypeScript, Next.js e acessibilidade.
+description: Specialist in React, TypeScript, Next.js, and accessibility.
 targets: [agy, opencode]
-skills: [frontend-testing]      # Skills recomendadas para acompanhar este agente
-always_on: false                # Se true, entra nas regras globais do projeto (AGENTS.md)
+skills: [frontend-testing]      # Recommended skills to accompany this agent
+always_on: false                # If true, included in the project's global rules (AGENTS.md)
 ---
 ```
 
 ---
 
-### 4. Mapeamento dos Adapters (`agy` e `opencode`)
+### 4. Adapter Mapping (`agy` and `opencode`)
 
-#### Adapter `agy` (Antigravity)
+#### `agy` Adapter (Antigravity)
 
-| Origem no `ai-core` | Destino no Projeto (`--scope project`) | Destino Global (`--scope global`) | Observação |
+| Source in `ai-core` | Project Target (`--scope project`) | Global Target (`--scope global`) | Notes |
 | :--- | :--- | :--- | :--- |
-| `agents/core/*.md` | `AGENTS.md` ou `.agents/rules/*.md` | `~/.gemini/config/` | Regras base do workspace |
-| `agents/<role>/<agent>.md` | `.agents/rules/<agent>.md` | `~/.gemini/antigravity/agents/` | Regras por responsabilidade |
-| `skills/instructions/<skill>/` | `.agents/skills/<skill>/SKILL.md` | `~/.gemini/config/skills/<skill>/` | Descoberta progressiva nativa |
-| `skills/mcp/*.py` | `mcp_config.json` (se local) | `~/.gemini/antigravity/mcp_config.json` | Servidores MCP |
-| `scripts/tools/*` | `.agents/scripts/` (opcional) | — | Scripts auxiliares do projeto |
+| `agents/core/*.md` | `AGENTS.md` or `.agents/rules/*.md` | `~/.gemini/config/` | Base workspace rules |
+| `agents/<role>/<agent>.md` | `.agents/rules/<agent>.md` | `~/.gemini/antigravity/agents/` | Rules by responsibility |
+| `skills/instructions/<skill>/` | `.agents/skills/<skill>/SKILL.md` | `~/.gemini/config/skills/<skill>/` | Native progressive disclosure |
+| `skills/mcp/*.py` | `mcp_config.json` (if local) | `~/.gemini/antigravity/mcp_config.json` | MCP servers |
+| `scripts/tools/*` | `.agents/scripts/` (optional) | — | Auxiliary project scripts |
 
-#### Adapter `opencode`
+#### `opencode` Adapter
 
-| Origem no `ai-core` | Destino no Projeto (`--scope project`) | Destino Global (`--scope global`) | Observação |
+| Source in `ai-core` | Project Target (`--scope project`) | Global Target (`--scope global`) | Notes |
 | :--- | :--- | :--- | :--- |
-| `agents/core/*.md` | `AGENTS.md` | `~/.config/opencode/AGENTS.md` | Instruções principais do projeto |
-| `agents/<role>/<agent>.md` | `.opencode/agents/<agent>.md` | `~/.config/opencode/agents/<agent>.md` | Subagentes/papéis especializados |
-| `skills/instructions/<skill>/` | `.opencode/skills/<skill>/SKILL.md` | `~/.config/opencode/skills/<skill>/` | Skills disponíveis no OpenCode |
-| `skills/mcp/*.py` | `opencode.json` / `.opencode/mcp.json` | `~/.config/opencode/mcp.json` | Servidores MCP |
+| `agents/core/*.md` | `AGENTS.md` | `~/.config/opencode/AGENTS.md` | Main project instructions |
+| `agents/<role>/<agent>.md` | `.opencode/agents/<agent>.md` | `~/.config/opencode/agents/<agent>.md` | Specialized subagents/roles |
+| `skills/instructions/<skill>/` | `.opencode/skills/<skill>/SKILL.md` | `~/.config/opencode/skills/<skill>/` | Skills available in OpenCode |
+| `skills/mcp/*.py` | `opencode.json` / `.opencode/mcp.json` | `~/.config/opencode/mcp.json` | MCP servers |
 
 ---
 
-### 5. Interface da CLI de Exportação (Design Alvo)
+### 5. Export CLI Interface (Target Design)
 
-A evolução do `setup-project.sh` para uma CLI única (`export.py` ou `ai-core` CLI) permitirá copiar ou vincular agentes e skills por responsabilidade com um comando simples dentro de qualquer projeto:
+Evolving `setup-project.sh` into a single CLI (`export.py` or `ai-core` CLI) will allow copying or linking agents and skills by responsibility with a simple command inside any project:
 
 ```bash
-# Exportar agentes específicos para agy e opencode (cópia limpa para versionar no repo)
+# Export specific agents for agy and opencode (clean copy to version in the repo)
 ai-core export \
-  --to /caminho/do/projeto \
+  --to /path/to/project \
   --targets agy,opencode \
   --agents frontend/senior-frontend,backend/backend-python \
   --mode copy
 
-# Exportar usando um perfil pré-definido (via symlink para desenvolvimento pessoal)
+# Export using a predefined profile (via symlink for personal development)
 ai-core export \
   --to . \
   --targets agy,opencode \
   --profile fullstack-nextjs-python \
   --mode symlink
 
-# Exportar apenas uma responsabilidade inteira + skills associadas
+# Export an entire responsibility + associated skills
 ai-core export \
   --to . \
   --targets agy,opencode \
   --role backend \
   --with-skills
 
-# Exportar seletivamente itens de submódulos em external/ sem levar agentes autorais
+# Selectively export items from submodules in external/ without bringing authored agents
 ai-core export \
-  --to /caminho/do/projeto \
+  --to /path/to/project \
   --targets agy,opencode \
   --skills external:vercel-skills/react-best-practices,external:antfu-skills/vitest \
   --agents external:community-subagents/playwright-expert \
   --mode symlink
 ```
 
-#### Comportamento esperado dos modos:
-- **`--mode copy` (Padrão recomendado para times):** Copia os arquivos selecionados e gera um manifesto leve (ex.: `.ai-core.lock.json`) registrando origem, versão/hash e data da cópia, permitindo atualizar depois com `ai-core sync`.
-- **`--mode symlink` (Recomendado para uso solo):** Cria symlinks apontando diretamente para `my-agents-and-skills-ia`, garantindo que qualquer melhoria no repositório central reflita imediatamente em todos os projetos.
+#### Expected behavior of modes:
+- **`--mode copy` (Recommended default for teams):** Copies the selected files and generates a lightweight manifest (e.g., `.ai-core.lock.json`) recording source, version/hash, and copy date, allowing later updates with `ai-core sync`.
+- **`--mode symlink` (Recommended for solo use):** Creates symlinks pointing directly to `my-agents-and-skills-ia`, ensuring any improvement in the central repository is immediately reflected across all projects.
 
 ---
 
-### 6. Roadmap de Implementação
+### 6. Implementation Roadmap
 
-- [ ] **Fase 1 — Taxonomia & Metadados:** Reorganizar `agents/` em subpastas por responsabilidade (`core/`, `frontend/`, `backend/`, `qa/`, `data/`) e adicionar frontmatter YAML padrão nos arquivos `.md` e `SKILL.md`.
-- [ ] **Fase 2 — Motor de Exportação (`export.py`):** Implementar a CLI com suporte a `--targets agy,opencode`, seleção por `--agents`, `--role` ou `--profile`, e modos `--mode copy|symlink`.
-- [ ] **Fase 3 — Perfis & Manifesto (`profiles/` + `.ai-core.lock.json`):** Criar perfis compostos por stack e comando `sync` para detectar e atualizar arquivos copiados que ficaram desatualizados em relação ao central.
-- [ ] **Fase 4 — Validação Automatizada:** Adicionar checks (`pnpm test` / CI) para validar frontmatter dos agentes, estrutura dos `SKILL.md`, links quebrados e schemas de configuração MCP.
+- [ ] **Phase 1 — Taxonomy & Metadata:** Reorganize `agents/` into subfolders by responsibility (`core/`, `frontend/`, `backend/`, `qa/`, `data/`) and add standard YAML frontmatter to `.md` and `SKILL.md` files.
+- [ ] **Phase 2 — Export Engine (`export.py`):** Implement the CLI supporting `--targets agy,opencode`, selection by `--agents`, `--role`, or `--profile`, and `--mode copy|symlink`.
+- [ ] **Phase 3 — Profiles & Manifest (`profiles/` + `.ai-core.lock.json`):** Create composite profiles by stack and a `sync` command to detect and update copied files that have fallen behind the central repository.
+- [ ] **Phase 4 — Automated Validation:** Add checks (`pnpm test` / CI) to validate agent frontmatter, `SKILL.md` structure, broken links, and MCP configuration schemas.
