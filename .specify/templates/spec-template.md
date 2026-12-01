@@ -8,6 +8,19 @@
 
 **Input**: User description: "$ARGUMENTS"
 
+## Multi-Project Impact Matrix *(mandatory for ecosystem workspaces)*
+
+<!--
+  Consult `.specify/memory/ecosystem-map.md` before filling this table.
+  List every project in the workspace that is impacted (or explicitly note N/A if untouched)
+  and identify cross-project contracts (APIs, events, shared types, DB schemas).
+-->
+
+| Project | Path | Role in Feature | Impact Level (High / Low / None) | Cross-Project Contracts Affected |
+| :--- | :--- | :--- | :--- | :--- |
+| [project-a] | `./[project-a]` | [e.g., Exposes new endpoint] | [High] | [e.g., `POST /v1/resource`] |
+| [project-b] | `./[project-b]` | [e.g., Consumes endpoint in UI] | [Medium] | [e.g., TypeScript client / DTO] |
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

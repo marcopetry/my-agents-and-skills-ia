@@ -13,18 +13,17 @@ description: "Task list template for feature implementation"
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
-## Format: `[ID] [P?] [Story] Description`
+## Format: `[ID] [P?] [Project] [Story] Description`
 
-- **[P]**: Can run in parallel (different files, no dependencies)
+- **[P]**: Can run in parallel (different files/projects, no dependencies)
+- **[Project]**: Target project directory from `.specify/memory/ecosystem-map.md` (e.g., `[backend-api]`, `[frontend-web]`, `[shared]`)
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
-- Include exact file paths in descriptions
+- Include exact project-relative file paths in descriptions (e.g., `backend-api/src/...`)
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Multi-project workspace**: `<project-dir>/src/`, `<project-dir>/tests/` (always prefix with the project folder)
+- **Single project fallback**: `src/`, `tests/` at repository root
 
 <!--
   ============================================================================

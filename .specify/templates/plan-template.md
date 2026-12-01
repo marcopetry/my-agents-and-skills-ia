@@ -10,12 +10,21 @@
 
 [Extract from feature spec: primary requirement + technical approach from research]
 
+## Cross-Project Execution Order & Dependencies
+
+<!--
+  Define the dependency order across impacted projects from `.specify/memory/ecosystem-map.md`.
+  Example: 1. shared-contracts -> 2. backend-api -> 3. worker -> 4. frontend-web
+-->
+
+1. **[Project 1]**: [What changes and why it must go first, e.g., DB migration / API contract]
+2. **[Project 2]**: [What changes and what it depends on from Project 1]
+
 ## Technical Context
 
 <!--
   ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
+  for each impacted project (or reference `.specify/memory/ecosystem-map.md` per project).
 -->
 
 **Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
