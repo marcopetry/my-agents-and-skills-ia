@@ -19,7 +19,7 @@
     "test": "bash init-workspace.sh --dry-run && python3 scripts/publish.py --dry-run"
   },
   "keywords": ["spec-team", "sdd", "speckit", "multi-project", "mcp", "ai", "agents", "skills", "agy", "opencode"],
-  "author": "",
+  "author": "Marco Petry",
   "license": "ISC",
   "packageManager": "pnpm@10.33.2"
 }
