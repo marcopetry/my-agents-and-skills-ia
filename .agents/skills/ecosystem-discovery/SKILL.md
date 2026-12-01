@@ -9,7 +9,7 @@ description: >-
 # Ecosystem Discovery (Fase 0 do SDD Multi-Projeto)
 
 Use esta skill sempre que:
-- O repositório de AI Core for recém-plugado em uma pasta de projetos;
+- O repositório **Spec Team** for recém-plugado em uma pasta de projetos;
 - Um novo projeto for adicionado ou removido do workspace;
 - O arquivo `.specify/memory/ecosystem-map.md` não existir ou estiver desatualizado;
 - Você precisar entender o escopo completo antes de rodar `/speckit-specify` ou `/speckit-plan`.
@@ -18,7 +18,7 @@ Use esta skill sempre que:
 
 ### 1. Listar os projetos no escopo
 Inspecione os diretórios de primeiro nível (e subníveis relevantes caso haja monorepos) na raiz do workspace.
-- **Ignore:** `.git`, `node_modules`, `.venv`, `venv`, `dist`, `build`, `.next`, `.agents`, `.specify`, `specs`, e a pasta do próprio AI Core (`my-agents-and-skills-ia` ou equivalente).
+- **Ignore:** `.git`, `node_modules`, `.venv`, `venv`, `dist`, `build`, `.next`, `.agents`, `.specify`, `specs`, e a pasta do próprio Spec Team (`spec-team` ou equivalente).
 - Considere um diretório como projeto quando ele possuir manifestos (`package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle`, `Dockerfile`, `docker-compose.yml`) ou repositório `.git` próprio.
 
 ### 2. Analisar cada projeto (de forma enxuta)

@@ -1,63 +1,55 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.0 -> 1.1.0 (MINOR: suporte a catálogos externos em `external/` via submódulos Git e exportação seletiva independente)
+- Version change: 1.1.0 -> 2.0.0 (MAJOR: mudança de propósito de catálogo exportador para Orquestrador Multi-Projeto com SDD — Spec Team)
 - Modified principles:
-  - I. Fonte Única da Verdade (SSOT): inclui `external/<submodulo>/` como fonte externa somente-leitura
-  - II. Separação por Responsabilidades: proíbe importação em massa de submódulos externos sem filtragem por projeto
-- Added sections: None (expandida seção Arquitetura e Estrutura Canônica com camada `external/`)
-- Removed sections: None
+  - I. Escopo Multi-Projeto e Mapa Persistente (substitui SSOT de exportação)
+  - II. Contratos Cross-Project Antes do Código
+  - III. Isolamento de Convenções por Projeto
+  - IV. Especialistas sob Demanda e Divulgação Progressiva
+  - V. Portões de Qualidade por Projeto
+- Added sections: Arquitetura do Workspace (Opção B)
+- Removed sections: Motor de Exportação legado (export.py / .ai-core.lock.json)
 - Follow-up TODOs: None
 -->
 
-# AI Core (my-agents-and-skills-ia) Constitution
+# Spec Team Constitution
 
 ## Core Principles
 
-### I. Fonte Única da Verdade (Single Source of Truth — SSOT)
+### I. Escopo Multi-Projeto e Mapa Persistente
 
-Todo agente, skill (`SKILL.md` e servidores MCP) e script reutilizável próprio DEVE residir em uma estrutura canônica única dentro do repositório `my-agents-and-skills-ia`. Submódulos de terceiros adicionados em `external/<submodulo>/` DEVEM ser tratados como **fontes externas somente-leitura**, versionadas via Git submodule e nunca editadas diretamente. Projetos consumidores NÃO DEVEM editar manualmente artefatos exportados ou vinculados (`AGENTS.md`, `.agents/`, `.opencode/`) sem propagar a alteração a partir da fonte canônica ou pelo fluxo oficial de sincronização.
+O **Spec Team** atua como camada central de SDD, rules, skills, agentes e MCPs plugada na pasta-mãe de um conjunto de projetos. Antes de especificar ou planejar qualquer funcionalidade, o agente DEVE consultar `.specify/memory/ecosystem-map.md`. Caso o mapa não exista ou esteja desatualizado, a skill `ecosystem-discovery` DEVE ser executada primeiro para inventariar stacks, papéis, comandos e integrações de todos os projetos no escopo.
 
-*Racional:* Eliminar duplicação e divergência de prompts, regras e configurações MCP, mantendo atualizações de submódulos externos limpas via `git submodule update`.
+### II. Contratos Cross-Project Antes do Código
 
-### II. Separação por Responsabilidades (Separation of Concerns)
+Toda funcionalidade que atravessa mais de um projeto DEVE explicitar na especificação (`spec.md`) a **Multi-Project Impact Matrix** e no plano (`plan.md`) os contratos compartilhados (APIs HTTP/gRPC/GraphQL, eventos/filas, schemas de banco, tipos compartilhados e variáveis de ambiente) em `specs/<feature>/contracts/` antes da implementação. Alterações DEVEM seguir a ordem de dependência: contratos/schemas → serviços produtores/backend → clientes consumidores/frontend.
 
-Agentes DEVEM ser organizados por domínio ou papel específico (`core`, `frontend`, `backend`, `data`, `qa`, entre outros), sendo proibido consolidar múltiplos domínios em "super-agentes" monolíticos que inflam a janela de contexto. Cada projeto consumidor DEVE importar apenas os papéis, skills e perfis estritamente necessários para sua stack — inclusive ao consumir submódulos de `external/`, sendo PROIBIDO exportar catálogos externos inteiros por padrão sem seleção explícita. Todo agente autoral em `agents/<dominio>/<nome>.md` DEVE declarar metadados padronizados em frontmatter YAML (`name`, `role`, `description`, `targets`, `skills`, `always_on`) para descoberta e filtragem determinísticas.
+### III. Isolamento de Convenções por Projeto
 
-### III. Divulgação Progressiva (Progressive Disclosure)
+Cada projeto no workspace mantém sua própria stack, gerenciador de pacotes, linter, estilo e suíte de testes. É PROIBIDO impor padrões de um projeto em outro projeto irmão. Artefatos de estado do ecossistema (`.specify/memory/ecosystem-map.md`, `specs/`) DEVEM residir na pasta-mãe do workspace, mantendo o repositório `spec-team` limpo e reutilizável entre diferentes conjuntos de projetos.
 
-Skills declarativas DEVEM seguir o padrão `SKILL.md`, expondo apenas nome e descrição no contexto inicial e carregando instruções completas sob demanda pela ferramenta. Servidores MCP e scripts auxiliares NÃO DEVEM injetar instruções extensas no contexto inicial quando puderem ser descobertos ou invocados sob demanda.
+### IV. Especialistas sob Demanda e Divulgação Progressiva
 
-### IV. Padrão Adapter Agnóstico de Ferramenta (Tool-Agnostic Adapter Pattern)
+Skills declarativas DEVEM seguir o padrão `SKILL.md` com carregamento progressivo. Regras permanentes em `.agents/rules/` DEVEM permanecer enxutas e focadas em coordenação multi-projeto. Para tarefas específicas de stack durante a implementação, o Orquestrador DEVE delegar ou consultar os agentes especialistas (`agents/*.md`) e skills técnicas sem poluir o contexto global.
 
-O catálogo canônico (agentes, skills, scripts e perfis) DEVE permanecer agnóstico às ferramentas de destino. Toda tradução de layout, formato e caminho de destino para as ferramentas suportadas — primariamente **Antigravity (`agy`)** e **OpenCode (`opencode`)** — DEVE ser encapsulada em Adapters dedicados, mantendo o motor de resolução desacoplado dos formatos específicos de cada ferramenta.
+### V. Portões de Qualidade por Projeto
 
-### V. Modo Dual de Distribuição e Rastreabilidade (Dual Mode: Symlink vs. Copy)
+Nenhuma feature cross-project é considerada concluída até que os testes, build e verificações (lint/typecheck) de **cada projeto modificado** tenham sido executados e validados. Alterações no próprio `spec-team` DEVEM passar por `pnpm test` (`init-workspace.sh --dry-run` + `scripts/publish.py --dry-run`).
 
-O motor de exportação DEVE suportar explicitamente dois modos de distribuição: `symlink` (atualização instantânea para uso individual/local) e `copy` (cópia limpa para versionamento em equipe e CI). Exportações em modo `copy` DEVEM gerar um manifesto de rastreabilidade (ex.: `.ai-core.lock.json`) registrando origem, versão/hash e data da cópia, permitindo detecção de defasagem e atualização controlada via `sync`.
+## Arquitetura do Workspace (Opção B)
 
-## Arquitetura e Estrutura Canônica
-
-O repositório DEVE convergir para a seguinte separação estrutural entre fonte canônica, motor de exportação e receitas de composição:
-
-- **Fonte Canônica e Catálogos Externos:**
-  - **Autoral:** `agents/<dominio>/` (incluindo `core/` para regras universais), `skills/instructions/<skill>/SKILL.md` (skills declarativas), `skills/mcp/` e `external-skills/` (servidores MCP executáveis), `scripts/` (CLI e utilitários) e `profiles/` (bundles declarativos por stack).
-  - **Externo (`external/<submodulo>/`):** Submódulos Git de terceiros (ex.: `antfu-skills`, `community-subagents`, `vercel-skills`) descobertos pelo Resolver por convenção (`skills/*/SKILL.md` e `agents/*.md`) sob namespace `external:<submodulo>/<nome>`, permitindo exportação seletiva e independente dos agentes autorais.
-- **Motor de Exportação (`Resolver` + `Adapters`):** Uma CLI unificada (`export.py` / `ai-core`) DEVE resolver dependências de forma independente por `--agents`, `--skills`, `--role` ou `--profile` (combinando ou isolando fontes autorais e `external/`) e delegar a gravação aos adapters `agy` e `opencode` nos escopos local (`--scope project`) e global (`--scope global`).
-- **Mapeamento de Alvos:**
-  - **Adapter `agy`:** Projeto (`AGENTS.md`, `.agents/rules/`, `.agents/skills/`, `mcp_config.json`, `.agents/scripts/`); Global (`~/.gemini/config/`, `~/.gemini/antigravity/agents/`, `~/.gemini/config/skills/`, `~/.gemini/antigravity/mcp_config.json`).
-  - **Adapter `opencode`:** Projeto (`AGENTS.md`, `.opencode/agents/`, `.opencode/skills/`, `opencode.json` / `.opencode/mcp.json`); Global (`~/.config/opencode/AGENTS.md`, `~/.config/opencode/agents/`, `~/.config/opencode/skills/`, `~/.config/opencode/mcp.json`).
-- **Compatibilidade Legada:** Suporte residual a ferramentas como Claude Code e Cursor PODE ser mantido nos scripts existentes durante a transição, mas NÃO DEVE comprometer o design limpo dos adapters `agy` e `opencode`.
-
-## Fluxo de Desenvolvimento e Portões de Qualidade
-
-Toda alteração em agentes, skills, perfis ou scripts de distribuição DEVE passar por validação automatizada (`pnpm test` / `--dry-run` e futuras checagens de frontmatter, estrutura `SKILL.md`, integridade de links e schemas MCP) antes de ser publicada globalmente ou sincronizada em projetos consumidores. Novas capacidades arquiteturais — incluindo a reorganização taxonômica, a implementação da CLI `export.py`, perfis em `profiles/` e o manifesto `.ai-core.lock.json` — DEVEM ser especificadas e planejadas seguindo o fluxo Spec Kit (`/speckit-specify` → `/speckit-plan` → `/speckit-tasks`), preservando a operacionalidade de `scripts/publish.py` e `setup-project.sh` até a substituição completa.
+- **Pasta-mãe (Workspace aberto no `agy` / `opencode`):**
+  - Links simbólicos gerenciados por `init-workspace.sh`: `AGENTS.md`, `GEMINI.md`, `.agents/`, `.specify/{templates,scripts,integrations,init-options.json,integration.json}`.
+  - Estado local do ecossistema: `.specify/memory/constitution.md`, `.specify/memory/ecosystem-map.md` e `specs/<feature>/`.
+- **Repositório `spec-team`:**
+  - `init-workspace.sh`: bootstrap de conexão na pasta-mãe.
+  - `.agents/rules/` e `.agents/skills/`: regras multi-projeto, `ecosystem-discovery` e fluxo `speckit-*`.
+  - `agents/`, `skills/`, `external/`: especialistas por domínio, servidores MCP locais (ex: `db-inspector.py`) e catálogos externos.
 
 ## Governance
 
 Esta constituição prevalece sobre convenções informais ou configurações locais de ferramentas. Qualquer exceção a um princípio DEVE ser explicitamente justificada e documentada.
 
-- **Procedimento de Emenda:** Alterações exigem justificativa clara, atualização do número de versão semântica, atualização da data `Last Amended` e verificação de impacto nos templates e adapters dependentes.
-- **Política de Versionamento (`MAJOR.MINOR.PATCH`):** `MAJOR` para remoção ou redefinição incompatível de princípios; `MINOR` para adição de princípio, seção ou expansão material de governança; `PATCH` para clarificações, correções de redação e refinamentos não semânticos.
-- **Revisão de Conformidade:** Revisões de código e especificações DEVEM verificar aderência à Fonte Única da Verdade, separação por responsabilidades, metadados em frontmatter e isolamento de lógica específica de ferramenta na camada de Adapters.
+- **Política de Versionamento (`MAJOR.MINOR.PATCH`):** `MAJOR` para mudança ou remoção incompatível de princípios; `MINOR` para novos princípios ou seções; `PATCH` para clarificações e ajustes editoriais.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-19 | **Last Amended**: 2026-11-19
+**Version**: 2.0.0 | **Ratified**: 2026-11-19 | **Last Amended**: 2026-12-01

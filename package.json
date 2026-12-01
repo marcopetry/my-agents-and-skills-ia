@@ -1,26 +1,32 @@
 {
-  "name": "my-agents-and-skills-ia",
-  "version": "1.0.0",
+  "name": "spec-team",
+  "version": "2.0.0",
   "type": "module",
-  "description": "Monorepo Local de Inteligência — Agentes e Skills MCP para todas as IAs",
+  "description": "Spec Team — Orquestrador Multi-Projeto com SDD, Agents, Skills, Rules e MCPs",
   "bin": {
-    "my-agents": "./bin/cli.mjs"
+    "spec-team": "./bin/cli.mjs"
   },
   "files": [
-    "bin/",
+    "init-workspace.sh",
+    "AGENTS.md",
+    "GEMINI.md",
+    ".agents/",
+    ".specify/",
     "agents/",
     "skills/",
+    "bin/",
     "external/",
     "catalog.json"
   ],
   "scripts": {
-    "publish": "python3 scripts/publish.py && echo '' && echo '💡 Dica: rode \"pnpm setup <agent>\" dentro de qualquer projeto para vincular o agente local.'",
-    "test": "python3 scripts/publish.py --dry-run",
-    "setup": "bash setup-project.sh",
+    "init": "bash init-workspace.sh",
+    "init:dry-run": "bash init-workspace.sh --dry-run",
+    "publish:mcp": "python3 scripts/publish.py",
+    "test": "bash init-workspace.sh --dry-run && python3 scripts/publish.py --dry-run",
     "audit:tags": "node bin/cli.mjs --audit-tags",
     "list:tags": "node bin/cli.mjs --list"
   },
-  "keywords": ["mcp", "ai", "agents", "skills", "opencode", "claude"],
+  "keywords": ["spec-team", "sdd", "speckit", "multi-project", "mcp", "ai", "agents", "skills", "agy", "opencode"],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.33.2"

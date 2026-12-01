@@ -1,4 +1,4 @@
-# 🧠 Ecosystem AI Workspace — `my-agents-and-skills-ia`
+# 🧠 Spec Team
 
 Camada plugável de **Orquestração Multi-Projeto com SDD (Spec-Driven Development)**, contendo **agents**, **skills**, **rules** e **MCPs** para entender e implementar funcionalidades em **todos os projetos** dentro da pasta onde você colocar este repositório.
 
@@ -8,7 +8,7 @@ Camada plugável de **Orquestração Multi-Projeto com SDD (Spec-Driven Developm
 
 Quando você trabalha com um ecossistema de vários repositórios/projetos (ex: `backend-api/`, `frontend-web/`, `worker/`, `shared-contracts/`), desenvolver uma feature raramente toca apenas um projeto.
 
-Este repositório resolve isso funcionando como um **cérebro plugável** (Opção B): você o coloca dentro da pasta-mãe dos seus projetos, roda o bootstrap, e o agente (Antigravity / `agy` ou OpenCode) passa a enxergar **todos os projetos no mesmo escopo**, mapear seus contratos e executar SDD cross-project.
+O **Spec Team** resolve isso funcionando como um **cérebro plugável** (Opção B): você o coloca dentro da pasta-mãe dos seus projetos, roda o bootstrap, e o agente (Antigravity / `agy` ou OpenCode) passa a enxergar **todos os projetos no mesmo escopo**, mapear seus contratos e executar SDD cross-project.
 
 ---
 
@@ -32,14 +32,14 @@ pasta-dos-seus-projetos/          # Workspace aberto no agy / OpenCode
 ├── specs/                        # Especificações e planos das features (locais do ecossistema)
 ├── projeto-a/                    # Seu projeto 1
 ├── projeto-b/                    # Seu projeto 2
-└── my-agents-and-skills-ia/      # Este repositório
+└── spec-team/                    # Este repositório
     ├── init-workspace.sh         # Script de bootstrap na pasta-mãe
     ├── agents/                   # Especialistas (backend-python, senior-frontend, etc.)
     ├── skills/                   # MCPs e skills locais (ex: db-inspector.py)
     └── external/                 # Submódulos de skills/subagentes da comunidade
 ```
 
-> **Isolamento limpo:** `.specify/memory/ecosystem-map.md` e `specs/` ficam na **pasta-mãe** (fora de `my-agents-and-skills-ia`), mantendo este repositório limpo e reutilizável em qualquer conjunto de projetos.
+> **Isolamento limpo:** `.specify/memory/ecosystem-map.md` e `specs/` ficam na **pasta-mãe** (fora de `spec-team`), mantendo este repositório limpo e reutilizável em qualquer conjunto de projetos.
 
 ---
 
@@ -49,13 +49,13 @@ pasta-dos-seus-projetos/          # Workspace aberto no agy / OpenCode
 
 ```bash
 cd /caminho/para/sua-pasta-de-projetos
-git clone <url-deste-repo> my-agents-and-skills-ia
+git clone <url-deste-repo> spec-team
 ```
 
 ### 2. Rode o bootstrap (`init-workspace.sh`)
 
 ```bash
-./my-agents-and-skills-ia/init-workspace.sh
+./spec-team/init-workspace.sh
 ```
 
 *(Use `--dry-run` para simular antes, ou `--force` para substituir links existentes.)*
@@ -82,11 +82,16 @@ Abra `/caminho/para/sua-pasta-de-projetos` como workspace.
 
 ---
 
-## 🔌 MCPs Globais (opcional)
-
-Para publicar servidores MCP locais (como `skills/db-inspector.py`) globalmente na máquina para `agy`, OpenCode, Claude Code ou Cursor:
+## 🔌 Scripts & MCPs
 
 ```bash
-python3 my-agents-and-skills-ia/scripts/publish.py --dry-run --verbose
-python3 my-agents-and-skills-ia/scripts/publish.py
+# Validar bootstrap e detecção de MCPs (dry-run)
+pnpm test
+
+# Publicar servidores MCP locais globalmente (agy, OpenCode, Claude, Cursor)
+pnpm publish:mcp
+
+# Auditar ou listar tags do catálogo de agentes/skills
+pnpm audit:tags
+pnpm list:tags
 ```

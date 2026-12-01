@@ -224,9 +224,9 @@ def publish_cursor(config: dict[str, Any]) -> None:
 def _agent_header() -> str:
     """Cabeçalho fixo do arquivo de instruções global do Claude."""
     return (
-        "# AI Core — Global Agent Instructions\n"
+        "# Spec Team — Global Agent Instructions\n"
         "# Este arquivo foi gerado automaticamente por publish.py\n"
-        "# Edite os agentes em ai-core/agents/ e rode publish para atualizar.\n\n"
+        "# Edite os agentes em spec-team/agents/ e rode publish para atualizar.\n\n"
     )
 
 

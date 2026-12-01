@@ -4,7 +4,7 @@ set -euo pipefail
 # init-workspace.sh
 # Conecta este repositório (como subpasta) à pasta-mãe onde estão os projetos do ecossistema.
 # Uso: dentro da pasta-mãe (ou de qualquer lugar), execute:
-#   ./my-agents-and-skills-ia/init-workspace.sh [--dry-run] [--force]
+#   ./spec-team/init-workspace.sh [--dry-run] [--force]
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_NAME="$(basename "$SCRIPT_DIR")"
@@ -96,7 +96,7 @@ copy_if_missing() {
   fi
 }
 
-log "Repositório AI Core : $SCRIPT_DIR"
+log "Repositório Spec Team : $SCRIPT_DIR"
 log "Workspace Raiz (pai): $PARENT_DIR"
 [ "$DRY_RUN" = true ] && log "Modo DRY-RUN ativo (nenhuma alteração será feita)."
 
