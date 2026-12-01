@@ -46,8 +46,9 @@ Nenhuma feature cross-project é considerada concluída até que os testes, buil
   - Estado local do ecossistema: `.specify/memory/constitution.md`, `.specify/memory/ecosystem-map.md` e `specs/<feature>/`.
 - **Repositório `spec-team`:**
   - `init-workspace.sh`: bootstrap de conexão na pasta-mãe.
-  - `.agents/rules/` e `.agents/skills/`: regras multi-projeto, `ecosystem-discovery` e fluxo `speckit-*`.
-  - `agents/`, `skills/`, `external/`: especialistas por domínio, servidores MCP locais (ex: `db-inspector.py`) e catálogos externos.
+  - `.agents/`: `agents/` (especialistas por domínio), `rules/` (regras multi-projeto e ciclo SDD) e `skills/` (`ecosystem-discovery` e fluxo `speckit-*`).
+  - `mcp/`: servidores MCP locais (ex: `db-inspector.py`).
+  - `external/`: submódulos de referência da comunidade.
 
 ## Governance
 

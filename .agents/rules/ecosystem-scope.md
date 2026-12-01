@@ -8,7 +8,7 @@
 2. **Isolamento e Padrões por Projeto**:
    - Nunca imponha o estilo, linter, gerenciador de pacotes ou padrões de um projeto em outro projeto irmão.
    - Antes de editar ou planejar mudanças em um projeto, consulte `.specify/memory/standards-registry.md` (ou a coluna `Standards Ref` em `ecosystem-map.md`) e leia `./<projeto>/PROJECT_STANDARDS.md` caso exista.
-   - Se um projeto recém-inserido ainda não tiver `PROJECT_STANDARDS.md`, sugira acionar o agente `project-standards-architect` (`spec-team/agents/project-standards-architect.md`) para discutir e documentar os padrões antes da primeira implementação.
+   - Se um projeto recém-inserido ainda não tiver `PROJECT_STANDARDS.md`, sugira acionar o agente `project-standards-architect` (`.agents/agents/project-standards-architect.md`) para discutir e documentar os padrões antes da primeira implementação.
    - Ao trabalhar dentro de um projeto específico, verifique também seu `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Makefile` ou `AGENTS.md`/`README.md` local.
 
 3. **Verificação por Projeto**:

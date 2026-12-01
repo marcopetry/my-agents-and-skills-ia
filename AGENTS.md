@@ -16,4 +16,4 @@ Este workspace contém **múltiplos projetos independentes** na mesma pasta raiz
    - Cada subpasta de projeto possui sua própria stack, convenções, linter e suíte de testes.
    - Não misture padrões de um projeto em outro e execute os testes dentro de cada projeto afetado após as alterações.
 4. **Delegação para especialistas:**
-   - Quando uma tarefa for específica de uma stack (ex: Frontend React/Next.js, Backend Python/FastAPI), consulte ou delegue para os agentes especialistas definidos em `spec-team/agents/` (ou subagentes) mantendo o contexto enxuto.
+   - Quando uma tarefa for específica de uma stack (ex: Frontend React/Next.js, Backend Python/FastAPI), consulte ou delegue para os agentes especialistas definidos em `.agents/agents/` (ou subagentes) mantendo o contexto enxuto.

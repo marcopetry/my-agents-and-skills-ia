@@ -1,6 +1,6 @@
 # 🧠 Spec Team
 
-Camada plugável de **Orquestração Multi-Projeto com SDD (Spec-Driven Development)**, contendo **agents**, **skills**, **rules** e **MCPs** para entender e implementar funcionalidades em **todos os projetos** dentro da pasta onde você colocar este repositório.
+Camada plugável de **Orquestração Multi-Projeto com SDD (Spec-Driven Development)**, contendo **agents**, **skills**, **rules** e **MCPs** usados diretamente no workspace para entender e implementar funcionalidades em **todos os projetos** dentro da pasta onde você colocar este repositório.
 
 ---
 
@@ -8,7 +8,7 @@ Camada plugável de **Orquestração Multi-Projeto com SDD (Spec-Driven Developm
 
 Quando você trabalha com um ecossistema de vários repositórios/projetos (ex: `backend-api/`, `frontend-web/`, `worker/`, `shared-contracts/`), desenvolver uma feature raramente toca apenas um projeto.
 
-O **Spec Team** resolve isso funcionando como um **cérebro plugável** (Opção B): você o coloca dentro da pasta-mãe dos seus projetos, roda o bootstrap, e o agente (Antigravity / `agy` ou OpenCode) passa a enxergar **todos os projetos no mesmo escopo**, mapear seus contratos e executar SDD cross-project.
+O **Spec Team** funciona como o **cérebro do workspace** (Opção B): você o coloca dentro da pasta-mãe dos seus projetos, roda `init-workspace.sh`, e todos os **agents**, **skills**, **rules** e **SDDs** passam a operar diretamente sobre todos os projetos daquele escopo — sem exportação para projetos externos.
 
 ---
 
@@ -18,28 +18,24 @@ O **Spec Team** resolve isso funcionando como um **cérebro plugável** (Opção
 pasta-dos-seus-projetos/          # Workspace aberto no agy / OpenCode
 ├── AGENTS.md                     # (symlink) Instruções do Orquestrador Multi-Projeto
 ├── GEMINI.md                     # (symlink) Instruções para agy
-├── .agents/                      # (symlink) Rules, Skills e SDD
-│   ├── rules/
-│   │   ├── ecosystem-scope.md
-│   │   └── cross-project-contracts.md
-│   └── skills/
-│       ├── ecosystem-discovery/  # Fase 0: mapeia todos os projetos do escopo
-│       └── speckit-*/            # Fluxo SDD (specify, plan, tasks, implement...)
-├── .specify/                     # Scripts/templates linkados + memory/ e specs/ locais
+├── .agents/                      # (symlink) Tudo usado diretamente no workspace
+│   ├── agents/                   # Especialistas (project-standards-architect, backend-python, senior-frontend)
+│   ├── rules/                    # Regras permanentes (ecosystem-scope, cross-project-contracts, sdd-lifecycle)
+│   └── skills/                   # ecosystem-discovery + fluxo speckit-*
+├── .specify/                     # Scripts/templates linkados + memory/ local do ecossistema
 │   └── memory/
-│       ├── constitution.md       # Princípios do ecossistema
-│       └── ecosystem-map.md      # Mapa gerado pela skill ecosystem-discovery
+│       ├── constitution.md       # Princípios do Spec Team
+│       ├── ecosystem-map.md      # Mapa gerado pela skill ecosystem-discovery
+│       └── standards-registry.md # Índice de refs dos padrões de cada projeto
 ├── specs/                        # Especificações e planos das features (locais do ecossistema)
-├── projeto-a/                    # Seu projeto 1
-├── projeto-b/                    # Seu projeto 2
+├── projeto-a/                    # Seu projeto 1 (com PROJECT_STANDARDS.md próprio)
+├── projeto-b/                    # Seu projeto 2 (com PROJECT_STANDARDS.md próprio)
 └── spec-team/                    # Este repositório
     ├── init-workspace.sh         # Script de bootstrap na pasta-mãe
-    ├── agents/                   # Especialistas (backend-python, senior-frontend, etc.)
-    ├── skills/                   # MCPs e skills locais (ex: db-inspector.py)
-    └── external/                 # Submódulos de skills/subagentes da comunidade
+    ├── mcp/                      # Servidores MCP locais (ex: db-inspector.py)
+    ├── scripts/publish.py        # Registra os MCPs locais nas IAs da máquina
+    └── external/                 # Submódulos de referência (skills/subagentes da comunidade)
 ```
-
-> **Isolamento limpo:** `.specify/memory/ecosystem-map.md` e `specs/` ficam na **pasta-mãe** (fora de `spec-team`), mantendo este repositório limpo e reutilizável em qualquer conjunto de projetos.
 
 ---
 
@@ -60,25 +56,22 @@ git clone <url-deste-repo> spec-team
 
 *(Use `--dry-run` para simular antes, ou `--force` para substituir links existentes.)*
 
-O script cria na pasta-mãe os links simbólicos para `AGENTS.md`, `GEMINI.md`, `.agents/` e `.specify/{templates,scripts,...}`, além das pastas locais `.specify/memory/` e `specs/`.
-
 ### 3. Abra a pasta-mãe no Antigravity (`agy`) ou OpenCode
 
 Abra `/caminho/para/sua-pasta-de-projetos` como workspace.
 
-### 4. Execute o fluxo SDD Multi-Projeto
+### 4. Onboarding e Fluxo SDD Multi-Projeto
 
-1. **Fase 0 — Entender todos os projetos do escopo:**
-   Peça ao agente para rodar a skill **`ecosystem-discovery`** (ex: *"Rode o ecosystem-discovery para mapear os projetos deste workspace"*).
-   Isso gera `.specify/memory/ecosystem-map.md` com stacks, comandos de teste/build e contratos entre os projetos.
-2. **Especificar (`/speckit-specify`):**
-   Descreva a funcionalidade desejada. O template gera a **Multi-Project Impact Matrix** identificando quais projetos mudam e quais contratos são afetados.
-3. **Planejar (`/speckit-plan`):**
-   Define a **ordem de execução por dependência** (ex: `shared` → `backend-api` → `frontend-web`) e os contratos em `specs/<feature>/contracts/`.
-4. **Quebrar em tarefas (`/speckit-tasks`):**
-   Gera tarefas tagueadas por projeto (`[backend-api]`, `[frontend-web]`).
+1. **Fase 0 — Mapear o escopo (`ecosystem-discovery`):**
+   Peça ao agente para rodar a skill `ecosystem-discovery`. Ela gera `.specify/memory/ecosystem-map.md` com stacks, comandos de teste/build e contratos entre os projetos.
+2. **Alinhar padrões por projeto (`project-standards-architect`):**
+   Na inserção de cada projeto, use o agente `.agents/agents/project-standards-architect.md` para discutir padrões, documentar `<projeto>/PROJECT_STANDARDS.md` e registrar a `ref` (`std:<projeto>@v1.0.0`) em `.specify/memory/standards-registry.md`.
+3. **Especificar (`/speckit-specify`):**
+   Gera a `spec.md` com `tags` (funcionalidade + projetos), **Multi-Project Impact Matrix** e a tabela **`## Modified Files`**.
+4. **Planejar (`/speckit-plan`) e Quebrar em Tasks (`/speckit-tasks`):**
+   Define a ordem de execução por dependência (`shared` → `backend` → `frontend`) e tasks tagueadas por projeto.
 5. **Implementar (`/speckit-implement`):**
-   Executa as tarefas na ordem correta e valida testes/build em cada projeto modificado.
+   Executa cada task gerando **1 commit por task com referência** (`[ref: <###-feature> | T###]`), atualiza `## Modified Files` na `spec.md` e valida testes em cada projeto modificado.
 
 ---
 
@@ -88,10 +81,6 @@ Abra `/caminho/para/sua-pasta-de-projetos` como workspace.
 # Validar bootstrap e detecção de MCPs (dry-run)
 pnpm test
 
-# Publicar servidores MCP locais globalmente (agy, OpenCode, Claude, Cursor)
+# Registrar servidores MCP locais (mcp/*.py) nas IAs da máquina
 pnpm publish:mcp
-
-# Auditar ou listar tags do catálogo de agentes/skills
-pnpm audit:tags
-pnpm list:tags
 ```
