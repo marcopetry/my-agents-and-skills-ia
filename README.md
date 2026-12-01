@@ -54,30 +54,39 @@ company-folder/                    # Root workspace opened in agy / OpenCode
 
 ## 🚀 Getting Started
 
-### 1. Clone `spec-team` inside your projects folder
+### 1. Clone `spec-team` inside your company folder
 
 ```bash
-cd /path/to/your-projects-folder
+cd /path/to/company-folder
 git clone --recurse-submodules <repo-url> spec-team
 ```
 
 ### 2. Run the workspace bootstrap (`init-workspace.sh`)
 
 ```bash
-# Preview what will be linked without making changes
+# Preview what will be created/linked without making changes
 ./spec-team/init-workspace.sh --dry-run
 
-# Create symlinks and local .specify/memory + specs/ folders
+# Create <company-folder>-specs/ (with git init) and workspace symlinks
 ./spec-team/init-workspace.sh
 ```
 
 > Use `--force` if you need to overwrite existing symlinks or files in the parent folder.
 
-### 3. Open the parent folder in `agy` or OpenCode
+### 3. (Optional) Connect `<company-folder>-specs/` to GitHub
 
-Open `/path/to/your-projects-folder` as your workspace root (not `spec-team/`).
+```bash
+cd company-folder-specs
+git remote add origin <your-specs-repo-url>
+git add . && git commit -m "chore: initialize living specs repository"
+git push -u origin main
+```
 
-### 4. (Optional) Register local MCP servers
+### 4. Open `company-folder` in `agy` or OpenCode
+
+Open `/path/to/company-folder` as your workspace root (not `spec-team/`).
+
+### 5. (Optional) Register local MCP servers
 
 If you want to use local MCP servers from `mcp/` (such as `mcp/db-inspector.py`) across `agy`, OpenCode, Claude Code, or Cursor:
 
