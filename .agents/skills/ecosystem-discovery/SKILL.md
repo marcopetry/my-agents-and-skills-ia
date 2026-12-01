@@ -19,7 +19,8 @@ Use esta skill sempre que:
 ### 1. Listar os projetos no escopo
 Inspecione os diretórios de primeiro nível (e subníveis relevantes caso haja monorepos) na raiz do workspace.
 - **Ignore:** `.git`, `node_modules`, `.venv`, `venv`, `dist`, `build`, `.next`, `.agents`, `.specify`, `specs`, e a pasta do próprio Spec Team (`spec-team` ou equivalente).
-- Considere um diretório como projeto quando ele possuir manifestos (`package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle`, `Dockerfile`, `docker-compose.yml`) ou repositório `.git` próprio.
+- **Repositório de Documentação Viva (`<workspace>-specs/`):** se existir uma pasta `<nome-da-pasta-raiz>-specs` (ou `*-specs` contendo `memory/` e `specs/`), **não** a trate como app de negócio; registre-a explicitamente no mapa como o **Repositório de Specs & Documentação Viva** do ecossistema.
+- Considere um diretório como projeto de negócio quando ele possuir manifestos (`package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle`, `Dockerfile`, `docker-compose.yml`) ou repositório `.git` próprio.
 
 ### 2. Analisar cada projeto (de forma enxuta)
 Para cada projeto encontrado, leia apenas os arquivos de manifesto, `README.md`, `docker-compose*.yml` e arquivos `.env.example` / configuração para extrair:

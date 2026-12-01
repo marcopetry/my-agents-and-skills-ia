@@ -8,7 +8,7 @@ Todo fluxo SDD (`/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → 
   - `projects`: lista explícita das pastas de projetos impactados.
 
 ## 2. Um Commit por Task com Referência (`tasks.md`)
-- Durante `/speckit-implement`, **cada task concluída (`T###`) DEVE gerar um commit separado** no repositório Git do projeto correspondente (ou na raiz, se aplicável).
+- Durante `/speckit-implement`, **cada task concluída (`T###`) DEVE gerar um commit separado** no repositório Git do projeto correspondente (e alterações de documentação/specs ficam no repositório `<company-folder>-specs/`).
 - A mensagem de commit DEVE incluir a referência da spec e da task:
   - Formato: `<type>(<project-ou-escopo>): <descrição curta> [ref: <###-feature-name> | T###]`
   - Exemplo: `feat(backend-api): add refresh token endpoint [ref: 001-auth-flow | T004]`

@@ -9,6 +9,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_NAME="$(basename "$SCRIPT_DIR")"
 PARENT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+COMPANY_NAME="$(basename "$PARENT_DIR")"
+SPECS_REPO_NAME="${COMPANY_NAME}-specs"
+SPECS_DIR="$PARENT_DIR/$SPECS_REPO_NAME"
 
 DRY_RUN=false
 FORCE=false
@@ -97,20 +100,65 @@ copy_if_missing() {
 }
 
 log "Repositório Spec Team : $SCRIPT_DIR"
-log "Workspace Raiz (pai): $PARENT_DIR"
+log "Workspace Raiz (pai)  : $PARENT_DIR"
+log "Repositório de Specs  : $SPECS_DIR"
 [ "$DRY_RUN" = true ] && log "Modo DRY-RUN ativo (nenhuma alteração será feita)."
 
-# 1. Instruções raiz (lidas por agy, OpenCode, etc.)
+# 1. Repositório dedicado de Specs & Documentação Viva (<company>-specs)
+ensure_dir "$SPECS_DIR"
+ensure_dir "$SPECS_DIR/memory"
+ensure_dir "$SPECS_DIR/specs"
+
+if [ ! -d "$SPECS_DIR/.git" ]; then
+  if [ "$DRY_RUN" = true ]; then
+    log "[dry-run] git init $SPECS_DIR"
+  else
+    git init "$SPECS_DIR" >/dev/null
+    log "Git inicializado em: $SPECS_DIR"
+  fi
+else
+  log "OK (git já existe): $SPECS_DIR"
+fi
+
+if [ ! -f "$SPECS_DIR/README.md" ]; then
+  if [ "$DRY_RUN" = true ]; then
+    log "[dry-run] criar $SPECS_DIR/README.md"
+  else
+    cat > "$SPECS_DIR/README.md" <<EOF
+# $SPECS_REPO_NAME
+
+Repositório de **Documentação Viva e Especificações (SDD)** do ecossistema **$COMPANY_NAME**.
+
+## Estrutura
+- \`memory/\`: memória persistente do ecossistema (\`constitution.md\`, \`ecosystem-map.md\`, \`standards-registry.md\`).
+- \`specs/\`: especificações, planos, contratos cross-project e tasks por feature (\`<###-feature>/\`).
+
+## Conectar ao GitHub
+\`\`\`bash
+cd $SPECS_REPO_NAME
+git remote add origin <url-do-seu-repo>
+git add . && git commit -m "chore: initialize living specs repository"
+git push -u origin main
+\`\`\`
+EOF
+    log "Criado: $SPECS_DIR/README.md"
+  fi
+fi
+
+# Constitution inicial local (pode ser customizada por ecossistema sem sujar o spec-team)
+if [ -f "$SCRIPT_DIR/.specify/memory/constitution.md" ]; then
+  copy_if_missing "$SCRIPT_DIR/.specify/memory/constitution.md" "$SPECS_DIR/memory/constitution.md"
+fi
+
+# 2. Instruções raiz (lidas por agy, OpenCode, etc.)
 link_item "$SCRIPT_DIR/AGENTS.md" "$PARENT_DIR/AGENTS.md"
 link_item "$SCRIPT_DIR/GEMINI.md" "$PARENT_DIR/GEMINI.md"
 
-# 2. Customizações .agents/ (rules, skills, agents)
+# 3. Customizações .agents/ (rules, skills, agents)
 link_item "$SCRIPT_DIR/.agents" "$PARENT_DIR/.agents"
 
-# 3. Estrutura .specify/ (templates/scripts compartilhados, memory/ local do ecossistema)
+# 4. Estrutura .specify/ (templates/scripts do spec-team + memory/ do <company>-specs)
 ensure_dir "$PARENT_DIR/.specify"
-ensure_dir "$PARENT_DIR/.specify/memory"
-ensure_dir "$PARENT_DIR/specs"
 
 for item in templates scripts integrations init-options.json integration.json; do
   if [ -e "$SCRIPT_DIR/.specify/$item" ]; then
@@ -118,18 +166,17 @@ for item in templates scripts integrations init-options.json integration.json; d
   fi
 done
 
-# Constitution inicial local (pode ser customizada por ecossistema sem sujar este repo)
-if [ -f "$SCRIPT_DIR/.specify/memory/constitution.md" ]; then
-  copy_if_missing "$SCRIPT_DIR/.specify/memory/constitution.md" "$PARENT_DIR/.specify/memory/constitution.md"
-fi
+link_item "$SPECS_DIR/memory" "$PARENT_DIR/.specify/memory"
+link_item "$SPECS_DIR/specs" "$PARENT_DIR/specs"
 
-# 4. MCP config (se existir)
+# 5. MCP config (se existir)
 if [ -f "$SCRIPT_DIR/mcp_config.json" ]; then
   copy_if_missing "$SCRIPT_DIR/mcp_config.json" "$PARENT_DIR/mcp_config.json"
 fi
 
 log ""
 log "Workspace pronto! Próximos passos:"
-log "  1. Abra a pasta '$PARENT_DIR' no Antigravity (agy) ou OpenCode."
-log "  2. Peça ao agente para rodar a skill 'ecosystem-discovery' para mapear todos os projetos da pasta."
-log "  3. Use o fluxo SDD (/speckit-specify -> /speckit-plan -> /speckit-tasks -> /speckit-implement) para criar features cross-project."
+log "  1. (Opcional) Conecte '$SPECS_REPO_NAME/' ao GitHub: cd $SPECS_DIR && git remote add origin <url>"
+log "  2. Abra a pasta '$PARENT_DIR' no Antigravity (agy) ou OpenCode."
+log "  3. Peça ao agente para rodar a skill 'ecosystem-discovery' para mapear todos os projetos da pasta."
+log "  4. Use o fluxo SDD (/speckit-specify -> /speckit-plan -> /speckit-tasks -> /speckit-implement) para criar features cross-project."
