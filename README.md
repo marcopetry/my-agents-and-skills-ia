@@ -138,8 +138,9 @@ When adding a project to the ecosystem, use `.agents/agents/project-standards-ar
 
 ### Package Scripts (run inside `spec-team/`)
 ```bash
-pnpm test           # Dry-run of init-workspace.sh and MCP discovery
-pnpm init           # Run init-workspace.sh
-pnpm init:dry-run   # Preview init-workspace.sh symlinks
-pnpm publish:mcp    # Register local MCP servers (mcp/*.py)
+pnpm test             # Dry-run of init-workspace.sh and MCP discovery
+pnpm init             # Run init-workspace.sh
+pnpm init:dry-run     # Preview init-workspace.sh symlinks
+pnpm publish:mcp      # Register local MCP servers (mcp/*.py)
+pnpm update:external  # Update external git submodules (external/*)
 ```
