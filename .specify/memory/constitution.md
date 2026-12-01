@@ -32,9 +32,12 @@ Cada projeto no workspace mantém sua própria stack, gerenciador de pacotes, li
 
 Skills declarativas DEVEM seguir o padrão `SKILL.md` com carregamento progressivo. Regras permanentes em `.agents/rules/` DEVEM permanecer enxutas e focadas em coordenação multi-projeto. Para tarefas específicas de stack durante a implementação, o Orquestrador DEVE delegar ou consultar os agentes especialistas (`agents/*.md`) e skills técnicas sem poluir o contexto global.
 
-### V. Portões de Qualidade por Projeto
+### V. Portões de Qualidade e Rastreabilidade por Task
 
-Nenhuma feature cross-project é considerada concluída até que os testes, build e verificações (lint/typecheck) de **cada projeto modificado** tenham sido executados e validados. Alterações no próprio `spec-team` DEVEM passar por `pnpm test` (`init-workspace.sh --dry-run` + `scripts/publish.py --dry-run`).
+Nenhuma feature cross-project é considerada concluída até que os testes, build e verificações (lint/typecheck) de **cada projeto modificado** tenham sido executados e validados. Além disso:
+- Toda `spec.md` DEVE declarar `tags` (funcionalidade e projetos envolvidos) e manter atualizada a tabela `## Modified Files` com todos os arquivos alterados ao longo do ciclo de vida.
+- Durante `/speckit-implement`, **cada task concluída (`T###`) DEVE gerar um commit individual** contendo a referência da spec e da task (`[ref: <###-feature> | T###]`), com o hash registrado em `tasks.md`.
+- Alterações no próprio `spec-team` DEVEM passar por `pnpm test` (`init-workspace.sh --dry-run` + `scripts/publish.py --dry-run`).
 
 ## Arquitetura do Workspace (Opção B)
 

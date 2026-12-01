@@ -1,3 +1,8 @@
+---
+tags: [<feature-tag-1>, <feature-tag-2>, <project-a>, <project-b>]
+projects: [<project-a>, <project-b>]
+---
+
 # Feature Specification: [FEATURE NAME]
 
 **Feature Branch**: `[###-feature-name]`
@@ -5,6 +10,8 @@
 **Created**: [DATE]
 
 **Status**: Draft
+
+**Tags**: `[feature-tag]`, `[project-a]`, `[project-b]`
 
 **Input**: User description: "$ARGUMENTS"
 
@@ -142,3 +149,14 @@
 - [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
 - [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
 - [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
+
+## Modified Files *(updated throughout lifecycle)*
+
+<!--
+  Keep this table updated during `/speckit-implement` (and `/speckit-converge`).
+  Every file created, modified, or deleted by this feature MUST be listed here for traceability.
+-->
+
+| Project | File Path | Action (`created` / `modified` / `deleted`) | Task Ref | Commit Ref |
+| :--- | :--- | :--- | :--- | :--- |
+| [project-a] | `[project-a]/src/...` | `created` | `T001` | `<sha>` |

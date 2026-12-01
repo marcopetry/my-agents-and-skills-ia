@@ -20,6 +20,13 @@ description: "Task list template for feature implementation"
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact project-relative file paths in descriptions (e.g., `backend-api/src/...`)
 
+## Commit-per-Task & File Traceability *(mandatory)*
+
+- **1 Task = 1 Commit:** Every completed task (`T###`) MUST produce a dedicated Git commit in the target project repository with the spec & task reference:
+  `<type>(<project>): <summary> [ref: <###-feature-name> | T###]`
+- Record the resulting short commit SHA at the end of the completed task line (e.g., ``- [x] T001 ... (`a1b2c3d`)``).
+- Update the `## Modified Files` table in `specs/<###-feature-name>/spec.md` with every file touched by the task.
+
 ## Path Conventions
 
 - **Multi-project workspace**: `<project-dir>/src/`, `<project-dir>/tests/` (always prefix with the project folder)
