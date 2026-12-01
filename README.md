@@ -126,8 +126,13 @@ When adding a project to the ecosystem, use `.agents/agents/project-standards-ar
 
 ### Agents (`.agents/agents/`)
 - `project-standards-architect.md`: Interactive onboarding and standards documentation (`PROJECT_STANDARDS.md` + `standards_ref`).
+- `senior-frontend.md`: React, Next.js (App Router/RSC), TypeScript, Design Systems, Core Web Vitals, accessibility (WCAG 2.2 AA), and testing specialist.
+- `senior-backend.md`: Multi-stack backend engineer (Node.js/TypeScript, Python, Go) for APIs, data modeling, idempotency, observability, and testing.
 - `backend-python.md`: FastAPI, SQLAlchemy, Pydantic v2, and DDD specialist.
-- `senior-frontend.md`: React, TypeScript, Next.js, accessibility, and TDD specialist.
+- `frontend-architect.md`: Frontend architecture, rendering strategies (RSC/SSR/SSG/CSR), state architecture, Design Systems, monorepos, and BFF contracts.
+- `backend-architect.md`: Backend system design, DDD/Hexagonal architecture, OpenAPI/AsyncAPI/gRPC contracts, Outbox/Sagas, scalability, and resilience.
+- `frontend-security.md`: Client-side AppSec specialist (XSS/DOM sinks, CSP, CSRF, CORS, browser token storage, SRI, supply chain).
+- `backend-security.md`: Server-side AppSec specialist (OWASP Top 10 & API Security Top 10, BOLA/IDOR, AuthN/AuthZ, Injection, SSRF, cryptography, rate limiting).
 
 ### Package Scripts (run inside `spec-team/`)
 ```bash
