@@ -46,9 +46,9 @@ Crie ou atualize `.specify/memory/ecosystem-map.md` na raiz do workspace usando 
 
 ## 1. Inventário de Projetos
 
-| Projeto | Caminho | Papel | Stack Principal | Comandos (Test / Lint / Build) |
-| :--- | :--- | :--- | :--- | :--- |
-| `<nome>` | `./<dir>` | `<API/Web/Worker/Lib>` | `<Tech>` | `<cmds>` |
+| Projeto | Caminho | Papel | Stack Principal | Standards Ref | Comandos (Test / Lint / Build) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `<nome>` | `./<dir>` | `<API/Web/Worker/Lib>` | `<Tech>` | `std:<nome>@v1.0.0` (ou `pendente`) | `<cmds>` |
 
 ## 2. Grafo de Dependências & Contratos
 
@@ -57,6 +57,7 @@ Crie ou atualize `.specify/memory/ecosystem-map.md` na raiz do workspace usando 
 ## 3. Detalhes por Projeto
 
 ### `<nome-do-projeto>` (`./<dir>`)
+- **Standards Ref:** `<std:<nome>@vX.Y.Z — ./<dir>/PROJECT_STANDARDS.md>` (ou `Não definido — rodar project-standards-architect`)
 - **Resumo:** ...
 - **Entrypoints:** ...
 - **Variáveis de ambiente / Integrações:** ...
