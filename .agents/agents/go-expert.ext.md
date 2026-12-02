@@ -1,0 +1,1 @@
+../../external/community-subagents/agents/go-expert.md

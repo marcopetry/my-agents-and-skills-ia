@@ -1,0 +1,1 @@
+../../external/community-subagents/agents/mongodb-expert.md

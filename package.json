@@ -14,8 +14,9 @@
   "scripts": {
     "init": "bash init-workspace.sh",
     "init:dry-run": "bash init-workspace.sh --dry-run",
-    "update:external": "git submodule update --init --remote --recursive",
-    "test": "bash init-workspace.sh --dry-run"
+    "sync:external": "python3 .agents/skills/sync-external/scripts/sync_external.py",
+    "update:external": "python3 .agents/skills/sync-external/scripts/sync_external.py --update",
+    "test": "bash init-workspace.sh --dry-run && python3 .agents/skills/sync-external/scripts/sync_external.py --check"
   },
   "keywords": ["spec-team", "sdd", "speckit", "multi-project", "mcp", "ai", "agents", "skills", "agy", "opencode"],
   "author": "Marco Petry",

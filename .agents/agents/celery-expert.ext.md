@@ -1,0 +1,1 @@
+../../external/community-subagents/agents/celery-expert.md

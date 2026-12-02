@@ -1,0 +1,1 @@
+../../external/antfu-skills/instructions/pinia.md

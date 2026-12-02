@@ -1,0 +1,1 @@
+../../external/community-subagents/agents/laravel-expert.md

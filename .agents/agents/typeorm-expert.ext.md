@@ -1,0 +1,1 @@
+../../external/community-subagents/agents/typeorm-expert.md

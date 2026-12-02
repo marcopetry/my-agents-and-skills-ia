@@ -120,6 +120,7 @@ When adding a project to the ecosystem, use `.agents/agents/project-standards-ar
 - `ecosystem-scope.md`: Enforces ecosystem map lookup, per-project convention isolation, `PROJECT_STANDARDS.md` adherence, and per-project test verification.
 - `cross-project-contracts.md`: Enforces contract-first planning and producer-to-consumer implementation order.
 - `sdd-lifecycle.md`: Enforces spec `tags`, 1-commit-per-task with `[ref: ...]`, and `## Modified Files` tracking.
+- `external-exports.md`: Enforces valid relative symlinks in `.agents/` for all external submodules (`external/*`) without broken links or overwriting native files.
 
 ### Agents (`.agents/agents/`)
 - `project-standards-architect.md`: Interactive onboarding and standards documentation (`PROJECT_STANDARDS.md` + `standards_ref`).
@@ -134,8 +135,9 @@ When adding a project to the ecosystem, use `.agents/agents/project-standards-ar
 
 ### Package Scripts (run inside `spec-team/`)
 ```bash
-pnpm test             # Dry-run of init-workspace.sh
+pnpm test             # Dry-run of init-workspace.sh and external exports check
 pnpm init             # Run init-workspace.sh
 pnpm init:dry-run     # Preview init-workspace.sh symlinks
-pnpm update:external  # Update external git submodules (external/*)
+pnpm sync:external    # Recreate .agents/ symlinks from external/*
+pnpm update:external  # Update external git submodules and resync .agents/ symlinks
 ```
