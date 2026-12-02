@@ -24,7 +24,6 @@ company-folder/                    # Root workspace opened in agy / OpenCode
 │   └── skills/                    # ecosystem-discovery + speckit-* SDD workflow
 ├── .specify/                      # Linked templates/scripts + symlink to company-folder-specs/memory
 │   └── memory -> ../company-folder-specs/memory
-├── specs -> company-folder-specs/specs
 ├── company-folder-specs/          # Dedicated Git repo for living docs & specs (auto-created by init)
 │   ├── .git/                      # Independent Git repository you push to GitHub
 │   ├── README.md                  # Living documentation index
@@ -35,18 +34,17 @@ company-folder/                    # Root workspace opened in agy / OpenCode
 └── spec-team/                     # This repository
     ├── init-workspace.sh          # Bootstrap script for the parent folder
     ├── mcp/                       # Local MCP servers (e.g., db-inspector.py)
-    ├── scripts/publish.py         # Registers local MCP servers globally on your machine
     └── external/                  # Reference community submodules
 ```
 
-> **Clean isolation:** All living documentation (`specs/` and `memory/`) lives inside its own Git repository `<company-folder>-specs/` (outside `spec-team/` and without loose files in `company-folder/`), keeping `spec-team` reusable and your company docs versioned separately on GitHub.
+> **Clean isolation:** All living documentation (`specs/` and `memory/`) lives inside its own Git repository `<company-folder>-specs/` (outside `spec-team/` and without loose `specs/` folders in `company-folder/`), keeping `spec-team` reusable and your company docs versioned separately on GitHub.
 
 ---
 
 ## 🛠️ Prerequisites
 
 - **Git** & **Bash**
-- **Python 3** (used by SpecKit scripts and `scripts/publish.py`)
+- **Python 3** (used by SpecKit scripts)
 - **Antigravity (`agy`)** or **OpenCode**
 - Optional: **pnpm** (to run convenience scripts in `package.json`)
 
@@ -85,18 +83,6 @@ git push -u origin main
 ### 4. Open `company-folder` in `agy` or OpenCode
 
 Open `/path/to/company-folder` as your workspace root (not `spec-team/`).
-
-### 5. (Optional) Register local MCP servers
-
-If you want to use local MCP servers from `mcp/` (such as `mcp/db-inspector.py`) across `agy`, OpenCode, Claude Code, or Cursor:
-
-```bash
-# Preview detected MCP servers
-python3 spec-team/scripts/publish.py --dry-run
-
-# Register MCP servers globally on your machine
-python3 spec-team/scripts/publish.py
-```
 
 ---
 
@@ -148,9 +134,8 @@ When adding a project to the ecosystem, use `.agents/agents/project-standards-ar
 
 ### Package Scripts (run inside `spec-team/`)
 ```bash
-pnpm test             # Dry-run of init-workspace.sh and MCP discovery
+pnpm test             # Dry-run of init-workspace.sh
 pnpm init             # Run init-workspace.sh
 pnpm init:dry-run     # Preview init-workspace.sh symlinks
-pnpm publish:mcp      # Register local MCP servers (mcp/*.py)
 pnpm update:external  # Update external git submodules (external/*)
 ```

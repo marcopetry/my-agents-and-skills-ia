@@ -2,8 +2,8 @@
 
 1. **Reconhecimento do Escopo**:
    - Este workspace agrupa múltiplos projetos na mesma pasta raiz (`<company-folder>/`).
-   - Ignore pastas de infraestrutura de IA (`spec-team/`, `.agents/`, `.specify/`, `specs/`) ao listar os projetos de negócio do usuário.
-   - Reconheça `<company-folder>-specs/` (ex.: `*-specs/`) como o **repositório Git de Documentação Viva e Especificações** (onde residem `memory/` e `specs/`, acessíveis também via symlinks `.specify/memory/` e `specs/` na raiz). Mantenha-o mapeado e atualizado como documentação viva do ecossistema.
+   - Ignore pastas de infraestrutura de IA (`spec-team/`, `.agents/`, `.specify/`) ao listar os projetos de negócio do usuário.
+   - Reconheça `<company-folder>-specs/` (ex.: `*-specs/`) como o **repositório Git de Documentação Viva e Especificações** (onde residem `memory/` — linkado em `.specify/memory/` — e `specs/`). Mantenha-o mapeado e atualizado como documentação viva do ecossistema.
    - Antes de propor alterações arquiteturais ou planejar features, consulte `.specify/memory/ecosystem-map.md`. Caso não exista ou falte algum projeto novo, ative a skill `ecosystem-discovery`.
 
 2. **Isolamento e Padrões por Projeto**:

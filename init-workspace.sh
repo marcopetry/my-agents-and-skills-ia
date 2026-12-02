@@ -167,7 +167,6 @@ for item in templates scripts integrations init-options.json integration.json; d
 done
 
 link_item "$SPECS_DIR/memory" "$PARENT_DIR/.specify/memory"
-link_item "$SPECS_DIR/specs" "$PARENT_DIR/specs"
 
 # 5. MCP config (se existir)
 if [ -f "$SCRIPT_DIR/mcp_config.json" ]; then

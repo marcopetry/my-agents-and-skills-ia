@@ -14,9 +14,8 @@
   "scripts": {
     "init": "bash init-workspace.sh",
     "init:dry-run": "bash init-workspace.sh --dry-run",
-    "publish:mcp": "python3 scripts/publish.py",
     "update:external": "git submodule update --init --remote --recursive",
-    "test": "bash init-workspace.sh --dry-run && python3 scripts/publish.py --dry-run"
+    "test": "bash init-workspace.sh --dry-run"
   },
   "keywords": ["spec-team", "sdd", "speckit", "multi-project", "mcp", "ai", "agents", "skills", "agy", "opencode"],
   "author": "Marco Petry",
