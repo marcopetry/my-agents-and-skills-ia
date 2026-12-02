@@ -137,6 +137,7 @@ When adding a project to the ecosystem, use `.agents/agents/project-standards-ar
 
 ### Agents (`.agents/agents/`)
 - `project-standards-architect.md`: Interactive onboarding and standards documentation (`PROJECT_STANDARDS.md` + `standards_ref`).
+- `project-configurator.md`: Technical project setup and tooling configuration (linters, formatters, typecheck, test runners, scripts, env vars, Docker, and hooks) within each project's isolated scope.
 - `senior-frontend.md`: React, Next.js (App Router/RSC), TypeScript, Design Systems, Core Web Vitals, accessibility (WCAG 2.2 AA), and testing specialist.
 - `senior-backend.md`: Multi-stack backend engineer (Node.js/TypeScript, Python, Go) for APIs, data modeling, idempotency, observability, and testing.
 - `backend-python.md`: FastAPI, SQLAlchemy, Pydantic v2, and DDD specialist.
