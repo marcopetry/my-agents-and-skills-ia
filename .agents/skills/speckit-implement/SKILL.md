@@ -151,7 +151,14 @@ You **MUST** consider the user input before proceeding (if not empty).
    - **Execution flow**: Order and dependency requirements
 
 6. Execute implementation following the task plan:
-   - **Phase-by-phase execution**: Complete each phase before moving to the next
+   - **Single-project vs. Multi-project orchestration**:
+     - If `tasks.md` targets **only 1 project**, execute tasks directly in this session following the phase and dependency order.
+     - If `tasks.md` targets **2 or more projects**, act as **Coordinator** and run **1 dedicated subagent per project in parallel** (`invoke_subagent`), following `.agents/rules/parallel-implementation.md`:
+       - Group tasks by target project and dependency wave (1. shared contracts/schemas → 2. producers/backend/workers in parallel → 3. consumers/frontend/mobile in parallel, or together with wave 2 when `contracts/` are already frozen and no generated code/runtime dependency blocks them).
+       - Assign each subagent an appropriate stack specialist (e.g., `backend-python`, `senior-backend`, `senior-frontend`, or `self`) scoped strictly to its `<project>/` directory, `PROJECT_STANDARDS.md`, `plan.md`, and `contracts/`.
+       - Instruct each project subagent **NOT** to edit `tasks.md`, `spec.md`, or sibling projects; it must implement, run project tests/lint/build, create 1 commit per task (`[ref: <###-feature> | T###]`), and return task SHAs + modified file entries + verification results.
+       - Centralize all updates to `tasks.md` (`[X] T### (<sha>)`) and `spec.md` (`## Modified Files`) in the Coordinator after subagents report back, avoiding concurrent edit conflicts.
+   - **Phase-by-phase execution**: Complete each phase/wave before moving to the next
    - **Respect dependencies**: Run sequential tasks in order, parallel tasks [P] can run together
    - **Follow TDD approach**: Execute test tasks before their corresponding implementation tasks
    - **File-based coordination**: Tasks affecting the same files must run sequentially

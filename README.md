@@ -108,6 +108,7 @@ When adding a project to the ecosystem, use `.agents/agents/project-standards-ar
 2. **`/speckit-plan`**: Defines the **Cross-Project Execution Order & Dependencies** (e.g., `shared-contracts` → `backend-api` → `frontend-web`) and documents shared contracts in `specs/<###-feature>/contracts/`.
 3. **`/speckit-tasks`**: Breaks work into dependency-ordered tasks tagged by project (`[backend-api]`, `[frontend-web]`).
 4. **`/speckit-implement`**:
+   - **Parallel Multi-Project Execution:** When `tasks.md` spans 2+ projects, acts as Coordinator and dispatches **1 dedicated subagent per project in parallel** (ordered by dependency waves), centralizing `tasks.md` and `spec.md` updates to avoid edit conflicts.
    - **1 Task = 1 Commit with Ref:** commits each completed task in its target project repository using `<type>(<project>): <summary> [ref: <###-feature> | T###]` and records the commit SHA in `tasks.md`.
    - Updates `## Modified Files` in `spec.md` for full lifecycle traceability.
    - Runs tests, lint, and build checks in every modified project.
@@ -120,6 +121,7 @@ When adding a project to the ecosystem, use `.agents/agents/project-standards-ar
 - `ecosystem-scope.md`: Enforces ecosystem map lookup, per-project convention isolation, `PROJECT_STANDARDS.md` adherence, and per-project test verification.
 - `cross-project-contracts.md`: Enforces contract-first planning and producer-to-consumer implementation order.
 - `sdd-lifecycle.md`: Enforces spec `tags`, 1-commit-per-task with `[ref: ...]`, and `## Modified Files` tracking.
+- `parallel-implementation.md`: Enforces parallel 1-subagent-per-project execution during `/speckit-implement` with centralized `tasks.md` / `spec.md` updates by the coordinator.
 - `external-exports.md`: Enforces valid relative symlinks in `.agents/` for all external submodules (`external/*`) without broken links or overwriting native files.
 
 ### Agents (`.agents/agents/`)
